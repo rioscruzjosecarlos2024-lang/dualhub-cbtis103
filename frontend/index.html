@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUALHub | Plataforma Didáctica Centralizada DUAL</title>
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-secondary);
+        }
+        .landing-hero {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 48px 8% 90px;
+            position: relative;
+        }
+        .brand-top {
+            margin-bottom: 32px;
+        }
+        .brand-title {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .brand-title span {
+            color: #E2B857;
+        }
+        .brand-subtitle {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.75);
+            margin-top: 2px;
+        }
+        .pill-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 24px;
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+        .hero-heading {
+            font-family: var(--font-serif);
+            font-size: 40px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            max-width: 600px;
+        }
+        .hero-desc {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 540px;
+            margin-bottom: 24px;
+        }
+        .hero-note {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .access-section {
+            padding: 0 8% 48px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+        }
+        .access-card {
+            background-color: var(--bg-main);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 32px;
+            width: 100%;
+            max-width: 480px;
+            border: 1px solid var(--accent-light);
+        }
+        .card-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .card-title {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        .card-text {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+        .form-select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--accent-light);
+            border-radius: var(--radius-btn);
+            font-family: var(--font-sans);
+            font-size: 14px;
+            color: var(--text-dark);
+            background-color: var(--bg-main);
+            margin-bottom: 20px;
+            outline: none;
+        }
+        .btn-enter {
+            width: 100%;
+            padding: 13px;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            border-radius: var(--radius-btn);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-enter:hover {
+            background-color: var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="landing-hero">
+        <div class="brand-top">
+            <div class="brand-title">DUAL<span>Hub</span></div>
+            <div class="brand-subtitle">Plataforma Didáctica Centralizada DUAL</div>
+        </div>
+        <div class="pill-tag">Aprender &middot; Practicar &middot; Acreditar</div>
+        <h1 class="hero-heading">Cada avance cuenta.</h1>
+        <p class="hero-desc">Un espacio para encontrar tus materiales, entregar evidencias y seguir tu trayectoria DUAL, paso a paso.</p>
+        <p class="hero-note">Una experiencia de aprendizaje guiada por docentes.</p>
+    </header>
+
+    <main class="access-section">
+        <div class="access-card">
+            <div class="card-eyebrow">Bienvenido a DUALHub</div>
+            <h2 class="card-title">Explora la plataforma</h2>
+            <p class="card-text">Selecciona tu perfil para dirigirte al acceso correspondiente dentro del sistema.</p>
+
+            <label for="role-selector" class="form-label">Selecciona un rol</label>
+            <select id="role-selector" class="form-select">
+                <option value="1">Alumno DUAL</option>
+                <option value="2">Docente / Evaluador</option>
+                <option value="3">Instructor Empresarial</option>
+                <option value="4">Administrador General</option>
+            </select>
+
+            <button type="button" id="btn-go-login" class="btn-enter" onclick="window.location.href='login.html?rol=' + document.getElementById('role-selector').value">
+                Continuar al acceso &rarr;
+            </button>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+    --primary-color: #30205D;
+    --primary-hover: #211542;
+    --secondary-color: #6545A4;
+    --secondary-hover: #53368C;
+    --accent-light: #D1C4E9;
+    --bg-main: #FFFFFF;
+    --bg-secondary: #F7F4FC;
+    --bg-banner-soft: #EFEBF9;
+    --text-dark: #1E1B2E;
+    --text-muted: #6B667A;
+    --text-light: #FFFFFF;
+
+    --success-text: #2E7D32;
+    --success-bg: #E8F5E9;
+    --warning-text: #ED6C02;
+    --warning-bg: #FFF3E0;
+    --danger-text: #D32F2F;
+    --danger-bg: #FFEBEE;
+
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --radius-card: 12px;
+    --radius-btn: 8px;
+    --shadow-card: 0 4px 16px rgba(48, 32, 93, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-secondary);
+    color: var(--text-dark);
+    line-height: 1.5;
+}
