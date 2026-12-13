@@ -3,170 +3,331 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DUALHub | Plataforma Didáctica Centralizada DUAL</title>
-    <link rel="stylesheet" href="assets/css/variables.css">
-    <style>
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background-color: var(--bg-secondary);
-        }
-        .landing-hero {
-            background-color: var(--primary-color);
-            color: var(--text-light);
-            padding: 48px 8% 90px;
-            position: relative;
-        }
-        .brand-top {
-            margin-bottom: 32px;
-        }
-        .brand-title {
-            font-size: 26px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-        .brand-title span {
-            color: #E2B857;
-        }
-        .brand-subtitle {
-            font-size: 11px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.75);
-            margin-top: 2px;
-        }
-        .pill-tag {
-            display: inline-block;
-            padding: 6px 16px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 20px;
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 24px;
-            background-color: rgba(255, 255, 255, 0.06);
-        }
-        .hero-heading {
-            font-family: var(--font-serif);
-            font-size: 40px;
-            line-height: 1.2;
-            margin-bottom: 16px;
-            max-width: 600px;
-        }
-        .hero-desc {
-            font-size: 15px;
-            color: rgba(255, 255, 255, 0.85);
-            max-width: 540px;
-            margin-bottom: 24px;
-        }
-        .hero-note {
-            font-size: 13px;
-            color: rgba(255, 255, 255, 0.7);
-        }
-        .access-section {
-            padding: 0 8% 48px;
-            margin-top: -50px;
-            position: relative;
-            z-index: 10;
-            display: flex;
-            justify-content: center;
-        }
-        .access-card {
-            background-color: var(--bg-main);
-            border-radius: var(--radius-card);
-            box-shadow: var(--shadow-card);
-            padding: 32px;
-            width: 100%;
-            max-width: 480px;
-            border: 1px solid var(--accent-light);
-        }
-        .card-eyebrow {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            color: var(--secondary-color);
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-        .card-title {
-            font-family: var(--font-serif);
-            font-size: 24px;
-            color: var(--primary-color);
-            margin-bottom: 8px;
-        }
-        .card-text {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-        .form-label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 6px;
-        }
-        .form-select {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid var(--accent-light);
-            border-radius: var(--radius-btn);
-            font-family: var(--font-sans);
-            font-size: 14px;
-            color: var(--text-dark);
-            background-color: var(--bg-main);
-            margin-bottom: 20px;
-            outline: none;
-        }
-        .btn-enter {
-            width: 100%;
-            padding: 13px;
-            background-color: var(--primary-color);
-            color: var(--text-light);
-            border: none;
-            border-radius: var(--radius-btn);
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-        .btn-enter:hover {
-            background-color: var(--primary-hover);
-        }
-    </style>
+    <title>CBTis 103 · DUALHub | Sistema de Educación Dual</title>
+    <link rel="stylesheet" href="./assets/css/main.css">
 </head>
-<body>
+<body class="landing-body">
 
-    <header class="landing-hero">
-        <div class="brand-top">
-            <div class="brand-title">DUAL<span>Hub</span></div>
-            <div class="brand-subtitle">Plataforma Didáctica Centralizada DUAL</div>
+    <header class="navbar-institucional">
+        <div class="brand-identidad">
+            <div class="brand-emblema-css">103</div>
+            <div class="brand-textos">
+                <span class="brand-titulo">CBTIS 103 · <span>DUALHUB</span></span>
+                <span class="brand-subtitulo">Centro de Bachillerato Tecnológico Industrial y de Servicios No. 103</span>
+            </div>
         </div>
-        <div class="pill-tag">Aprender &middot; Practicar &middot; Acreditar</div>
-        <h1 class="hero-heading">Cada avance cuenta.</h1>
-        <p class="hero-desc">Un espacio para encontrar tus materiales, entregar evidencias y seguir tu trayectoria DUAL, paso a paso.</p>
-        <p class="hero-note">Una experiencia de aprendizaje guiada por docentes.</p>
+
+        <nav class="nav-acciones">
+            <a href="#empresas" class="nav-link-item">Empresas</a>
+            <a href="#funcionamiento" class="nav-link-item">Funcionamiento</a>
+            <a href="#modelo-dual" class="nav-link-item">Modelo Dual</a>
+            <a href="#perfiles" class="nav-link-item">Participantes</a>
+            <a href="#contacto" class="nav-link-item">Contacto</a>
+            <button type="button" id="btnAbrirAyuda" class="btn-nav-ayuda">Ayuda (F1)</button>
+            <a href="./login.html" class="btn-nav-acceso">Ingresar al Sistema</a>
+        </nav>
     </header>
 
-    <main class="access-section">
-        <div class="access-card">
-            <div class="card-eyebrow">Bienvenido a DUALHub</div>
-            <h2 class="card-title">Explora la plataforma</h2>
-            <p class="card-text">Selecciona tu perfil para dirigirte al acceso correspondiente dentro del sistema.</p>
-
-            <label for="role-selector" class="form-label">Selecciona un rol</label>
-            <select id="role-selector" class="form-select">
-                <option value="1">Alumno DUAL</option>
-                <option value="2">Docente / Evaluador</option>
-                <option value="3">Instructor Empresarial</option>
-                <option value="4">Administrador General</option>
-            </select>
-
-            <button type="button" id="btn-go-login" class="btn-enter" onclick="window.location.href='login.html?rol=' + document.getElementById('role-selector').value">
-                Continuar al acceso &rarr;
-            </button>
+    <section class="hero-editorial">
+        <div class="hero-contenido">
+            <span class="hero-eyebrow">CBTis No. 103 "Francisco Javier Mina"</span>
+            <h1>
+                FORMACIÓN EN EL AULA.
+                <span>EXPERIENCIA EN LA EMPRESA.</span>
+            </h1>
+            <p class="hero-lead">
+                <strong>DUALHub</strong> es el espacio digital del Sistema de Educación Dual del CBTis 103. Conecta tu preparación académica en el plantel con la experiencia práctica en las empresas vinculadas de Ciudad Madero y la región.
+            </p>
+            <div class="hero-cta-grupo">
+                <a href="./login.html" class="btn-editorial-guinda">Iniciar Sesión / Registrarse</a>
+                <a href="#empresas" class="btn-editorial-borde">Ver Empresas Vinculadas</a>
+            </div>
         </div>
-    </main>
+    </section>
 
+    <section class="seccion-oscura reveal-scroll" id="empresas">
+        <div class="encabezado-dividido">
+            <div class="titulo-bloque-editorial" style="margin-bottom: 0;">
+                <h2>
+                    EMPRESAS
+                    <span class="acento-dorado">VINCULADAS.</span>
+                </h2>
+            </div>
+            <p>Organizaciones del sector productivo donde los estudiantes del CBTis 103 fortalecen su formación profesional.</p>
+        </div>
+
+        <div class="grid-empresas-editorial">
+            <div class="empresa-celda">
+                <h3>CMIC</h3>
+                <span class="empresa-tag">Vinculada</span>
+            </div>
+            <div class="empresa-celda">
+                <h3>PATHOGEN</h3>
+                <span class="empresa-tag">Vinculada</span>
+            </div>
+            <div class="empresa-celda">
+                <h3>LAB. ÁLVAREZ</h3>
+                <span class="empresa-tag">Vinculada</span>
+            </div>
+            <div class="empresa-celda">
+                <h3>LODA</h3>
+                <span class="empresa-tag">Vinculada</span>
+            </div>
+            <div class="empresa-celda">
+                <h3>VW TAMPICO</h3>
+                <span class="empresa-tag">Vinculada</span>
+            </div>
+            <div class="empresa-celda">
+                <h3>URBAN</h3>
+                <span class="empresa-tag">Vinculada</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="seccion-clara reveal-scroll" id="funcionamiento">
+        <div class="encabezado-dividido">
+            <div class="titulo-bloque-editorial" style="margin-bottom: 0;">
+                <h2>
+                    DOS ENTORNOS,
+                    <span style="display: block; color: var(--guinda-profundo);">UN MISMO OBJETIVO.</span>
+                </h2>
+            </div>
+            <p>Conoce cómo se integra la formación académica en el plantel con la práctica profesional en la empresa.</p>
+        </div>
+
+        <div class="tabs-dual-nav">
+            <button type="button" class="tab-dual-btn activo" data-tab="tab-plantel">En el Plantel (CBTis 103)</button>
+            <button type="button" class="tab-dual-btn" data-tab="tab-empresa">En la Empresa Receptora</button>
+            <button type="button" class="tab-dual-btn" data-tab="tab-evaluacion">Acompañamiento Integral</button>
+        </div>
+
+        <div class="panel-tab-dual activo" id="tab-plantel">
+            <div class="panel-tab-info">
+                <h3>Formación Académica y Tutoría</h3>
+                <p>El estudiante mantiene su preparación escolar en el CBTis 103, cursando los módulos de su especialidad con la orientación directa de un Docente Tutor asignado.</p>
+            </div>
+            <div class="panel-tab-puntos">
+                <div class="punto-linea">Continuidad en los estudios de bachillerato tecnológico.</div>
+                <div class="punto-linea">Seguimiento de actividades y evidencias de aprendizaje.</div>
+                <div class="punto-linea">Orientación académica cercana durante toda la trayectoria dual.</div>
+            </div>
+        </div>
+
+        <div class="panel-tab-dual" id="tab-empresa">
+            <div class="panel-tab-info">
+                <h3>Aprendizaje en Puestos Reales</h3>
+                <p>El alumno se integra a una de las empresas vinculadas bajo la guía de un Instructor Empresarial, aplicando lo aprendido en situaciones reales de trabajo.</p>
+            </div>
+            <div class="panel-tab-puntos">
+                <div class="punto-linea">Experiencia laboral directa en organizaciones del sector productivo.</div>
+                <div class="punto-linea">Acompañamiento práctico por un instructor designado en empresa.</div>
+                <div class="punto-linea">Desarrollo de hábitos profesionales, seguridad y dominio técnico.</div>
+            </div>
+        </div>
+
+        <div class="panel-tab-dual" id="tab-evaluacion">
+            <div class="panel-tab-info">
+                <h3>Comunicación y Seguimiento</h3>
+                <p>DUALHub brinda a estudiantes, familias y tutores un canal claro para consultar avances, actividades y resultados de manera ordenada y accesible.</p>
+            </div>
+            <div class="panel-tab-puntos">
+                <div class="punto-linea">Consulta clara de avances y desempeño por periodo.</div>
+                <div class="punto-linea">Retroalimentación conjunta entre la escuela y la empresa.</div>
+                <div class="punto-linea">Acceso sencillo desde computadora, tablet o teléfono móvil.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="seccion-oscura reveal-scroll" id="modelo-dual">
+        <div class="titulo-bloque-editorial" style="text-align: center;">
+            <h2>
+                AQUÍ NO SOLO ESTUDIAS LA TEORÍA.
+                <span class="acento-guinda">APLICAS TU ESPECIALIDAD.</span>
+            </h2>
+        </div>
+
+        <div class="grid-numerado" style="max-width: 1060px; margin: 0 auto;">
+            <article class="item-numerado" style="flex-direction: column; align-items: center; text-align: center; padding: 32px 24px 0;">
+                <svg class="icono-vectorial" viewBox="0 0 24 24">
+                    <path d="M4 17h12M12 13l4 4-4 4M20 7H8M12 3L8 7l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="item-numerado-texto">
+                    <h3>Alternancia Escuela – Empresa</h3>
+                    <p>Combina la formación teórica en el CBTis 103 con estancias prácticas reales dentro de una empresa receptora.</p>
+                </div>
+            </article>
+
+            <article class="item-numerado" style="flex-direction: column; align-items: center; text-align: center; padding: 32px 24px 0;">
+                <svg class="icono-vectorial" viewBox="0 0 24 24">
+                    <circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>
+                    <path d="M8 6h8M8 6l8 6M8 6l8 12" stroke-linecap="round"/>
+                </svg>
+                <div class="item-numerado-texto">
+                    <h3>Aprendizaje Práctico</h3>
+                    <p>Desarrolla competencias profesionales reales directamente en áreas operativas y técnicas del sector productivo.</p>
+                </div>
+            </article>
+
+            <article class="item-numerado" style="flex-direction: column; align-items: center; text-align: center; padding: 32px 24px 0;">
+                <svg class="icono-vectorial" viewBox="0 0 24 24">
+                    <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="item-numerado-texto">
+                    <h3>Acompañamiento Dual</h3>
+                    <p>Cuenta con el respaldo continuo de un Docente Tutor del plantel y un Instructor asignado dentro de la empresa.</p>
+                </div>
+            </article>
+
+            <article class="item-numerado" style="flex-direction: column; align-items: center; text-align: center; padding: 32px 24px 0;">
+                <svg class="icono-vectorial" viewBox="0 0 24 24">
+                    <path d="M12 3L2 8l10 5 10-5-10-5zM6 10.5v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="item-numerado-texto">
+                    <h3>Preparación para el Futuro</h3>
+                    <p>Concluye tu bachillerato tecnológico con experiencia laboral comprobable y mejores oportunidades profesionales.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="seccion-oscura reveal-scroll" id="perfiles" style="background: #191315;">
+        <div class="encabezado-dividido">
+            <div class="titulo-bloque-editorial" style="margin-bottom: 0;">
+                <h2>
+                    PARTICIPANTES
+                    <span class="acento-guinda">DEL MODELO DUAL.</span>
+                </h2>
+            </div>
+            <p>Los tres pilares que trabajan en conjunto para impulsar la formación profesional del estudiante.</p>
+        </div>
+
+        <div class="grid-pasos-acceso" style="grid-template-columns: repeat(3, 1fr);">
+            <article class="paso-editorial">
+                <div class="paso-banner-num"><span>01</span></div>
+                <h3>Alumno DUAL</h3>
+                <p>Participa activamente en su formación académica y práctica, entregando sus evidencias y dando seguimiento a su avance.</p>
+            </article>
+            <article class="paso-editorial">
+                <div class="paso-banner-num"><span>02</span></div>
+                <h3>Docente / Tutor</h3>
+                <p>Acompaña el progreso escolar del estudiante desde el CBTis 103, orientando sus actividades y evaluando su desempeño.</p>
+            </article>
+            <article class="paso-editorial">
+                <div class="paso-banner-num"><span>03</span></div>
+                <h3>Instructor Empresa</h3>
+                <p>Guía el aprendizaje técnico del estudiante dentro de la empresa receptora y valora su desempeño laboral.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="banner-contacto-plantel reveal-scroll" id="contacto">
+        <div class="contacto-grid">
+            <div class="tabla-datos-plantel">
+                <div class="fila-dato-plantel">
+                    <span>Dirección</span>
+                    <strong>Camino del Arenal No. 100 Sur, Col. Estadio, Ciudad Madero, Tamaulipas, C.P. 89417.</strong>
+                </div>
+                <div class="fila-dato-plantel">
+                    <span>CCT</span>
+                    <strong>28DCT0347E</strong>
+                </div>
+                <div class="fila-dato-plantel">
+                    <span>Turnos</span>
+                    <strong>Matutino y Vespertino</strong>
+                </div>
+                <div class="fila-dato-plantel">
+                    <span>Teléfono</span>
+                    <strong>833 215 8206</strong>
+                </div>
+                <div class="fila-dato-plantel">
+                    <span>Sitio y Redes</span>
+                    <div>
+                        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">CBTIS No. 103 en Facebook</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contacto-der">
+                <h2>CBTIS 103<br>CIUDAD MADERO.</h2>
+                <p>Para vinculación empresarial, registro de tutores o atención académica del Sistema de Educación Dual, acude al plantel o comunícate por los canales oficiales.</p>
+                <a href="./login.html" class="btn-editorial-guinda">Entrar a la Plataforma</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-institucional">
+        <div class="footer-top">
+            <div class="footer-enlaces">
+                <a href="#empresas">Empresas Vinculadas</a>
+                <a href="#funcionamiento">Funcionamiento</a>
+                <a href="#modelo-dual">Modelo Dual</a>
+                <a href="#perfiles">Participantes</a>
+                <a href="./login.html">Ingresar / Crear Cuenta</a>
+            </div>
+
+            <div class="footer-identidad">
+                <h3>CBTIS 103 · DUALHUB</h3>
+                <p>Centro de Bachillerato Tecnológico Industrial y de Servicios No. 103 "Francisco Javier Mina"</p>
+                <p>Camino del Arenal No. 100 Sur, Col. Estadio, Ciudad Madero, Tamaulipas, C.P. 89417 · Tel. 833 215 8206</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 CBTis 103 · Dirección General de Educación Tecnológica Industrial y de Servicios (DGETI).</span>
+            <span>CCT: 28DCT0347E · Turnos: Matutino y Vespertino</span>
+        </div>
+    </footer>
+
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+    <aside id="drawerAyuda" class="drawer-ayuda" aria-label="Panel de ayuda rápida">
+        <div class="drawer-header">
+            <h3>Guía Rápida · DUALHub</h3>
+            <button type="button" id="btnCerrarAyuda" class="btn-cerrar-drawer" aria-label="Cerrar panel">✕</button>
+        </div>
+        <div class="drawer-body">
+            <div class="drawer-item">
+                <h4>Atajos de Teclado</h4>
+                <p>Presiona <span class="kbd-badge">F1</span> para abrir o cerrar esta guía, o <span class="kbd-badge">Esc</span> para salir.</p>
+            </div>
+            <div class="drawer-item">
+                <h4>1. Acceso de Alumnos</h4>
+                <p>Entra a <strong>Ingresar al Sistema</strong>, elige <em>Alumno DUAL</em> y regístrate con tu número de control y correo.</p>
+            </div>
+            <div class="drawer-item">
+                <h4>2. Docente y Empresa</h4>
+                <p>Requieren su clave institucional de vinculación proporcionada por el CBTis 103 para activar su perfil.</p>
+            </div>
+            <div class="drawer-item">
+                <h4>3. Contacto Directo</h4>
+                <p>Teléfono del plantel: <strong>833 215 8206</strong> · CCT: <strong>28DCT0347E</strong>.</p>
+            </div>
+        </div>
+    </aside>
+
+    <script src="./assets/js/ayuda.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const elementos = document.querySelectorAll('.reveal-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+            elementos.forEach(el => observer.observe(el));
+
+            const botonesTab = document.querySelectorAll('.tab-dual-btn');
+            const panelesTab = document.querySelectorAll('.panel-tab-dual');
+            botonesTab.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    botonesTab.forEach(b => b.classList.remove('activo'));
+                    panelesTab.forEach(p => p.classList.remove('activo'));
+                    btn.classList.add('activo');
+                    const destino = document.getElementById(btn.dataset.tab);
+                    if (destino) destino.classList.add('activo');
+                });
+            });
+        });
+    </script>
 </body>
 </html>

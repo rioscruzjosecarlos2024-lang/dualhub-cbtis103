@@ -3,228 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Docente | DUALHub</title>
-    <link rel="stylesheet" href="../assets/css/variables.css">
-    <style>
-        .app-shell { display: flex; min-height: 100vh; }
-        .sidebar {
-            width: 240px; background-color: var(--primary-color); color: var(--text-light);
-            display: flex; flex-direction: column; justify-content: space-between;
-            padding: 24px 16px; position: fixed; top: 0; bottom: 0; left: 0; z-index: 100;
-            transition: transform 0.25s ease;
-        }
-        .sb-brand { padding: 0 8px 24px; }
-        .sb-logo { font-size: 20px; font-weight: 700; }
-        .sb-logo span { color: #E2B857; }
-        .sb-sub { font-size: 10px; letter-spacing: 1.2px; opacity: 0.75; text-transform: uppercase; margin-top: 2px; }
-        .sb-menu { display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
-        .sb-btn {
-            background: none; border: none; color: rgba(255,255,255,0.8);
-            text-align: left; padding: 11px 14px; border-radius: var(--radius-btn);
-            font-family: var(--font-sans); font-size: 13px; font-weight: 500; cursor: pointer;
-        }
-        .sb-btn:hover, .sb-btn.active { background-color: rgba(255,255,255,0.14); color: var(--text-light); font-weight: 600; }
-        .sb-footer { padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); }
-        .btn-logout {
-            width: 100%; padding: 9px; border-radius: var(--radius-btn);
-            border: 1px solid rgba(255,255,255,0.25); background: transparent;
-            color: var(--text-light); font-size: 12px; cursor: pointer;
-        }
-        .btn-logout:hover { background-color: var(--danger-text); border-color: var(--danger-text); }
-
-        .main-content { margin-left: 240px; flex-grow: 1; padding: 28px 36px; width: 100%; }
-        .top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; }
-        .menu-toggle { display: none; background: var(--primary-color); color: #FFF; border: none; padding: 8px 12px; border-radius: 8px; font-size: 18px; cursor: pointer; }
-        .eyebrow-top { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; }
-        .page-title { font-family: var(--font-serif); font-size: 28px; color: var(--primary-color); }
-        .user-pill { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
-        .user-avatar {
-            width: 32px; height: 32px; border-radius: 50%; background-color: #F3D999;
-            color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-weight: 700;
-        }
-
-        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-        .kpi-card { background: var(--bg-main); border-radius: var(--radius-card); padding: 20px; box-shadow: var(--shadow-card); }
-        .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
-        .kpi-value { font-size: 26px; font-weight: 700; color: var(--primary-color); }
-
-        .panel-card { background: var(--bg-main); border-radius: var(--radius-card); padding: 22px; box-shadow: var(--shadow-card); margin-bottom: 20px; }
-        .panel-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
-        .panel-card-title { font-family: var(--font-serif); font-size: 18px; color: var(--primary-color); }
-
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-        .form-group label { font-size: 12px; font-weight: 600; color: var(--text-dark); }
-        .form-control { padding: 10px 12px; border: 1px solid #E0DCEB; border-radius: var(--radius-btn); font-family: var(--font-sans); font-size: 13px; }
-        .btn-primary-sm { background: var(--secondary-color); color: #FFF; border: none; padding: 10px 18px; border-radius: var(--radius-btn); font-size: 13px; font-weight: 600; cursor: pointer; }
-        .btn-primary-sm:hover { background: var(--primary-color); }
-
-        .table-responsive { width: 100%; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
-        th { text-align: left; padding: 10px 12px; background: var(--bg-banner-soft); color: var(--primary-color); font-weight: 600; }
-        td { padding: 12px; border-bottom: 1px solid #F0ECF8; vertical-align: middle; }
-
-        .badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
-        .badge-pending { background: var(--warning-bg); color: var(--warning-text); }
-        .badge-graded { background: var(--success-bg); color: var(--success-text); }
-        .grade-input { width: 64px; padding: 6px 8px; border: 1px solid #D5CEE8; border-radius: 6px; font-size: 13px; }
-
-        .tab-view { display: none; }
-        .tab-view.active { display: block; }
-
-        @media (max-width: 1024px) {
-            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 768px) {
-            .sidebar { transform: translateX(-100%); }
-            .sidebar.open { transform: translateX(0); }
-            .main-content { margin-left: 0; padding: 18px; }
-            .menu-toggle { display: inline-block; }
-            .kpi-grid, .form-grid { grid-template-columns: 1fr; }
-            .page-title { font-size: 22px; }
-        }
-    </style>
+    <title>Panel Docente / Tutor | CBTis 103 · DUALHub</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
 </head>
-<body>
-    <div class="app-shell">
-        <aside class="sidebar" id="sidebar">
-            <div>
-                <div class="sb-brand">
-                    <div class="sb-logo">DUAL<span>Hub</span></div>
-                    <div class="sb-sub">Portal Docente</div>
-                </div>
-                <nav class="sb-menu">
-                    <button type="button" class="sb-btn active" data-target="view-resumen">Resumen docente</button>
-                    <button type="button" class="sb-btn" data-target="view-actividades">Publicar actividades</button>
-                    <button type="button" class="sb-btn" data-target="view-entregas">Revisar y calificar</button>
-                </nav>
+<body class="dashboard-layout" data-rol="docente">
+
+    <header class="topbar">
+        <div class="topbar-brand">
+            <button type="button" class="topbar-avatar-btn" id="topbar-avatar-btn" title="Cambiar foto de perfil">
+                <span id="docente-initial">D</span>
+            </button>
+            <div class="topbar-title-group">
+                <span class="topbar-title">CBTis 103 · DUALHub</span>
+                <span class="topbar-subtitle">Sistema Institucional de Educación Dual</span>
             </div>
-            <div class="sb-footer">
-                <button type="button" id="btn-logout" class="btn-logout">Cerrar sesión</button>
+        </div>
+        <div class="topbar-user">
+            <span id="docente-name" class="user-badge">Docente / Tutor</span>
+            <button type="button" id="btnAbrirAyuda" class="btn-ayuda-topbar">Ayuda (F1)</button>
+            <button type="button" id="btnLogout" class="btn-logout">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="credential-grid-hero">
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-kicker">Portal Académico · Docente Tutor</span>
+                    <h1 id="saludoUsuario">Bienvenido, Docente</h1>
+                    <p>Administra tus submódulos asignados, publica actividades con fecha límite, revisa evidencias en la nube y registra calificaciones.</p>
+                </div>
+                <div class="dash-tabs">
+                    <button type="button" class="dash-tab-btn active" onclick="scrollSeccion('sec-submodulos', this)">Mis Submódulos</button>
+                    <button type="button" class="dash-tab-btn" onclick="scrollSeccion('sec-publicar', this)">Publicar Actividad</button>
+                    <button type="button" class="dash-tab-btn" onclick="scrollSeccion('sec-entregas', this)">Entregas y Calificaciones</button>
+                </div>
             </div>
-        </aside>
 
-        <main class="main-content">
-            <header class="top-header">
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <button type="button" class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776;</button>
-                    <div>
-                        <div class="eyebrow-top">Gestión Académica DUAL</div>
-                        <h1 class="page-title" id="header-page-title">Resumen docente</h1>
-                    </div>
+            <aside class="credential-card" aria-label="Credencial del Docente">
+                <div class="credential-header">
+                    <span class="credential-org">CBTis No. 103 · Credencial Docente</span>
+                    <span class="credential-chip">Docente Tutor</span>
                 </div>
-                <div class="user-pill">
-                    <span id="docente-name">Docente</span>
-                    <div class="user-avatar" id="docente-initial">D</div>
-                </div>
-            </header>
-
-            <!-- VISTA 1: RESUMEN -->
-            <section id="view-resumen" class="tab-view active">
-                <div class="kpi-grid">
-                    <div class="kpi-card">
-                        <div class="kpi-label">Submódulos asignados</div>
-                        <div class="kpi-value" id="kpi-submodulos">0</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-label">Alumnos inscritos</div>
-                        <div class="kpi-value" id="kpi-alumnos">0</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-label">Entregas por calificar</div>
-                        <div class="kpi-value" id="kpi-pendientes">0</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-label">Promedio general grupo</div>
-                        <div class="kpi-value" id="kpi-promedio">-</div>
-                    </div>
-                </div>
-
-                <div class="panel-card">
-                    <div class="panel-card-header">
-                        <h2 class="panel-card-title">Mis submódulos impartidos</h2>
-                    </div>
-                    <div id="lista-submodulos-docente"></div>
-                </div>
-            </section>
-
-            <!-- VISTA 2: CREAR ACTIVIDADES -->
-            <section id="view-actividades" class="tab-view">
-                <div class="panel-card">
-                    <div class="panel-card-header">
-                        <h2 class="panel-card-title">Nueva actividad didáctica</h2>
-                    </div>
-                    <form id="form-nueva-actividad">
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="act-submodulo">Submódulo</label>
-                                <select id="act-submodulo" class="form-control" required></select>
+                <div class="credential-body">
+                    <div class="credential-identity">
+                        <div class="credential-photo-wrapper">
+                            <div class="credential-photo" id="cred-photo-container">
+                                <span id="cred-photo-initial">D</span>
                             </div>
-                            <div class="form-group">
-                                <label for="act-fecha">Fecha límite de entrega</label>
-                                <input type="date" id="act-fecha" class="form-control" required>
-                            </div>
+                            <button type="button" class="btn-upload-photo" id="btn-cambiar-foto" title="Subir o cambiar foto de perfil">+</button>
+                            <input type="file" id="input-foto-perfil" accept="image/jpeg,image/png,image/webp" style="display: none;">
                         </div>
-                        <div class="form-group">
-                            <label for="act-titulo">Título de la actividad</label>
-                            <input type="text" id="act-titulo" class="form-control" placeholder="Ej. Bitácora Semanal 3 - Desarrollo API" required>
+                        <div class="credential-name-block">
+                            <div class="credential-name" id="cred-nombre">Cargando...</div>
+                            <div class="credential-role-text" id="cred-especialidad">Docente Tutor · Área Profesional</div>
                         </div>
-                        <div class="form-group">
-                            <label for="act-instrucciones">Instrucciones y criterios de evaluación</label>
-                            <textarea id="act-instrucciones" class="form-control" rows="3" placeholder="Describe qué evidencia debe subir el alumno en PDF o imagen..."></textarea>
-                        </div>
-                        <button type="submit" class="btn-primary-sm">Publicar actividad</button>
-                    </form>
-                </div>
-
-                <div class="panel-card">
-                    <div class="panel-card-header">
-                        <h2 class="panel-card-title">Actividades publicadas</h2>
                     </div>
-                    <div id="lista-actividades-docente"></div>
+
+                    <div class="credential-details-grid">
+                        <div class="cred-field">
+                            <span class="cred-label">Clave Docente</span>
+                            <span class="cred-value" id="cred-matricula">---</span>
+                        </div>
+                        <div class="cred-field">
+                            <span class="cred-label">Fecha de Registro</span>
+                            <span class="cred-value" id="cred-registro">---</span>
+                        </div>
+                        <div class="cred-field cred-field-full">
+                            <span class="cred-label">Correo Institucional</span>
+                            <span class="cred-value" id="cred-correo">---</span>
+                        </div>
+                        <div class="cred-field">
+                            <span class="cred-label">Plantel Adscripción</span>
+                            <span class="cred-value">CBTis No. 103</span>
+                        </div>
+                        <div class="cred-field">
+                            <span class="cred-label">Modalidad</span>
+                            <span class="cred-value">Educación Dual</span>
+                        </div>
+                    </div>
+
+                    <div class="credential-footer-strip">
+                        <span class="status-dot-active">Cuenta Activa</span>
+                        <span>Clic en <strong>+</strong> para actualizar foto</span>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Submódulos Asignados</div>
+                <div class="stat-value" id="kpi-submodulos">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Alumnos Inscritos</div>
+                <div class="stat-value" id="kpi-alumnos">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Entregas por Calificar</div>
+                <div class="stat-value" id="kpi-pendientes">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Promedio de Grupo</div>
+                <div class="stat-value" id="kpi-promedio">S/C</div>
+            </div>
+        </section>
+
+        <div id="sec-submodulos" class="grid-two-cols">
+            <section class="section-card">
+                <div class="section-header">
+                    <h2>Mis Submódulos Asignados</h2>
+                </div>
+                <div id="lista-submodulos-docente">
+                    <p style="font-size: 13px; color: var(--text-muted);">Cargando submódulos...</p>
                 </div>
             </section>
 
-            <!-- VISTA 3: CALIFICAR ENTREGAS -->
-            <section id="view-entregas" class="tab-view">
-                <div class="panel-card">
-                    <div class="panel-card-header">
-                        <h2 class="panel-card-title">Evidencias recibidas de alumnos</h2>
-                    </div>
-                    <div class="table-responsive">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Alumno</th>
-                                    <th>Actividad / Submódulo</th>
-                                    <th>Evidencia</th>
-                                    <th>Estado</th>
-                                    <th>Calificación (0-10)</th>
-                                    <th>Acción</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tabla-entregas-docente"></tbody>
-                        </table>
-                    </div>
+            <section class="section-card">
+                <div class="section-header">
+                    <h2>Actividades Publicadas</h2>
+                </div>
+                <div id="lista-actividades-docente">
+                    <p style="font-size: 13px; color: var(--text-muted);">Cargando actividades...</p>
                 </div>
             </section>
-        </main>
-    </div>
+        </div>
 
-    <script>
-        document.querySelectorAll('.sb-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
-                document.querySelectorAll('.sb-btn').forEach(b => b.classList.remove('active'));
-                document.getElementById(btn.dataset.target).classList.add('active');
-                btn.classList.add('active');
-                document.getElementById('header-page-title').textContent = btn.textContent.trim();
-                document.getElementById('sidebar').classList.remove('open');
-            });
-        });
-    </script>
+        <section id="sec-publicar" class="section-card">
+            <div class="section-header">
+                <h2>Publicar Nueva Actividad</h2>
+            </div>
+            <form id="form-nueva-actividad" class="form-grid-inline">
+                <div class="form-group-dash">
+                    <label for="act-submodulo">Submódulo Asignado</label>
+                    <select id="act-submodulo" class="input-dash" required></select>
+                </div>
+                <div class="form-group-dash">
+                    <label for="act-titulo">Título de la Actividad</label>
+                    <input type="text" id="act-titulo" class="input-dash" placeholder="Ej. Reporte Semanal 1" required>
+                </div>
+                <div class="form-group-dash">
+                    <label for="act-instrucciones">Instrucciones</label>
+                    <input type="text" id="act-instrucciones" class="input-dash" placeholder="Breve descripción o formato requerido" required>
+                </div>
+                <div class="form-group-dash">
+                    <label for="act-fecha">Fecha Límite</label>
+                    <input type="date" id="act-fecha" class="input-dash" required>
+                </div>
+                <button type="submit" id="btn-publicar-actividad" class="btn-action">Publicar Actividad</button>
+            </form>
+        </section>
+
+        <section id="sec-entregas" class="section-card">
+            <div class="section-header">
+                <h2>Entregas de Alumnos y Calificaciones</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Alumno y Empresa</th>
+                            <th>Actividad / Submódulo</th>
+                            <th>Evidencia</th>
+                            <th>Estado</th>
+                            <th>Calificación (0-10)</th>
+                            <th>Guardar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-entregas-docente">
+                        <tr>
+                            <td colspan="6" style="text-align: center;">Cargando entregas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+    <aside id="drawerAyuda" class="drawer-ayuda" aria-label="Panel de ayuda rápida">
+        <div class="drawer-header">
+            <h3>Guía · Docente Tutor</h3>
+            <button type="button" id="btnCerrarAyuda" class="btn-cerrar-drawer" aria-label="Cerrar panel">✕</button>
+        </div>
+        <div class="drawer-body">
+            <div class="drawer-item">
+                <h4>Tu Credencial Docente</h4>
+                <p>Haz clic en el botón <strong>+</strong> de tu foto de perfil para subir o actualizar tu fotografía oficial.</p>
+            </div>
+            <div class="drawer-item">
+                <h4>Publicar Actividades</h4>
+                <p>Selecciona uno de tus submódulos asignados, define instrucciones claras y establece la fecha límite de entrega.</p>
+            </div>
+            <div class="drawer-item">
+                <h4>Evaluación</h4>
+                <p>Abre la evidencia directamente desde la nube, captura la calificación en escala de 0 a 10 y presiona <strong>Guardar</strong>.</p>
+            </div>
+        </div>
+    </aside>
+
     <script src="../assets/js/api.js"></script>
-    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/ayuda.js"></script>
     <script src="../assets/js/docente.js"></script>
 </body>
 </html>

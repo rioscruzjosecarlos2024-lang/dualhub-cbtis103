@@ -4,6 +4,7 @@ from middlewares.auth_middleware import token_required, role_required
 
 docente_bp = Blueprint('docente', __name__)
 
+
 @docente_bp.route('/docente/dashboard', methods=['GET'])
 @token_required
 @role_required([2])
@@ -16,13 +17,23 @@ def obtener_dashboard_docente(current_user):
     try:
         cursor = conn.cursor(dictionary=True)
 
+        cursor.execute("""
+            SELECT u.id_usuario, u.nombre_completo, u.matricula_clave, u.correo,
+                   u.fecha_registro, u.foto_perfil, u.especialidad_puesto
+            FROM usuarios u
+            WHERE u.id_usuario = %s
+        """, (id_docente,))
+        perfil = cursor.fetchone()
+        if perfil and perfil.get('fecha_registro'):
+            perfil['fecha_registro'] = perfil['fecha_registro'].isoformat()
+
         sql_submodulos = """
             SELECT s.id_submodulo, s.clave_materia, s.nombre_submodulo, s.semestre,
                    COUNT(DISTINCT i.id_alumno) AS total_alumnos
             FROM submodulos s
             LEFT JOIN inscripciones i ON s.id_submodulo = i.id_submodulo
             WHERE s.id_docente = %s
-            GROUP BY s.id_submodulo
+            GROUP BY s.id_submodulo, s.clave_materia, s.nombre_submodulo, s.semestre
         """
         cursor.execute(sql_submodulos, (id_docente,))
         submodulos = cursor.fetchall()
@@ -44,12 +55,14 @@ def obtener_dashboard_docente(current_user):
         sql_entregas = """
             SELECT e.id_entrega, e.id_actividad, e.ruta_archivo, e.fecha_entrega,
                    e.calificacion, e.estado,
-                   u.nombre_completo AS nombre_alumno, u.correo,
+                   u.nombre_completo AS nombre_alumno, u.correo, u.foto_perfil AS foto_alumno,
+                   emp.nombre_empresa,
                    a.titulo AS titulo_actividad, s.nombre_submodulo
             FROM entregas e
             INNER JOIN actividades a ON e.id_actividad = a.id_actividad
             INNER JOIN submodulos s ON a.id_submodulo = s.id_submodulo
             INNER JOIN usuarios u ON e.id_alumno = u.id_usuario
+            LEFT JOIN empresas emp ON u.id_empresa = emp.id_empresa
             WHERE s.id_docente = %s
             ORDER BY FIELD(e.estado, 'Entregado', 'Con retraso', 'Calificado'), e.fecha_entrega DESC
         """
@@ -67,6 +80,7 @@ def obtener_dashboard_docente(current_user):
         promedio_grupo = round(sum(calificadas) / len(calificadas), 1) if calificadas else 0.0
 
         return jsonify({
+            'perfil': perfil,
             'kpis': {
                 'submodulos_asignados': len(submodulos),
                 'total_alumnos': total_alumnos,

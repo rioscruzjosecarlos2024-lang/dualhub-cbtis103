@@ -1,16 +1,16 @@
-import os
 from datetime import date
 from flask import Blueprint, request, jsonify
-from werkzeug.utils import secure_filename
 from database.connection import get_db_connection
 from middlewares.auth_middleware import token_required, role_required
-from config import Config
+from services.storage_service import subir_a_supabase
 
 entregas_bp = Blueprint('entregas', __name__)
-EXTENSIONES_PERMITIDAS = {'pdf', 'jpg', 'jpeg', 'png'}
+EXTENSIONES_PERMITIDAS = {'pdf', 'jpg', 'jpeg', 'png', 'docx', 'zip'}
+
 
 def archivo_permitido(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in EXTENSIONES_PERMITIDAS
+
 
 @entregas_bp.route('/entregas', methods=['POST'])
 @token_required
@@ -24,12 +24,16 @@ def subir_entrega(current_user):
 
     archivo = request.files['archivo']
     if archivo.filename == '' or not archivo_permitido(archivo.filename):
-        return jsonify({'mensaje': 'Formato no válido. Solo se permiten archivos PDF, JPG o PNG'}), 400
+        return jsonify({'mensaje': 'Formato no válido. Usa PDF, DOCX, ZIP, JPG o PNG'}), 400
 
-    nombre_seguro = secure_filename(archivo.filename)
-    nombre_final = f"act{id_actividad}_alu{id_alumno}_{nombre_seguro}"
-    ruta_guardado = os.path.join(Config.UPLOAD_FOLDER, nombre_final)
-    archivo.save(ruta_guardado)
+    try:
+        url_archivo = subir_a_supabase(
+            archivo,
+            carpeta='evidencias',
+            prefijo=f"act{id_actividad}_alu{id_alumno}"
+        )
+    except Exception as e:
+        return jsonify({'mensaje': f'Error al subir archivo a Supabase: {str(e)}'}), 500
 
     conn = get_db_connection()
     if not conn:
@@ -53,9 +57,12 @@ def subir_entrega(current_user):
                 fecha_entrega = VALUES(fecha_entrega),
                 estado = VALUES(estado)
         """
-        cursor.execute(sql, (id_actividad, id_alumno, nombre_final, hoy.isoformat(), estado))
+        cursor.execute(sql, (id_actividad, id_alumno, url_archivo, hoy.isoformat(), estado))
         conn.commit()
-        return jsonify({'mensaje': 'Evidencia entregada correctamente', 'archivo': nombre_final}), 201
+        return jsonify({
+            'mensaje': 'Evidencia entregada y respaldada en la nube correctamente',
+            'archivo': url_archivo
+        }), 201
     except Exception as e:
         conn.rollback()
         return jsonify({'mensaje': f'Error al registrar entrega: {str(e)}'}), 500

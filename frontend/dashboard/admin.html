@@ -3,235 +3,284 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Administrador | DUALHub</title>
-    <link rel="stylesheet" href="../assets/css/variables.css">
-    <style>
-        .app-shell { display: flex; min-height: 100vh; }
-        .sidebar {
-            width: 240px; background-color: var(--primary-color); color: var(--text-light);
-            display: flex; flex-direction: column; justify-content: space-between;
-            padding: 24px 16px; position: fixed; top: 0; bottom: 0; left: 0; z-index: 100;
-            transition: transform 0.25s ease;
-        }
-        .sb-brand { padding: 0 8px 24px; }
-        .sb-logo { font-size: 20px; font-weight: 700; }
-        .sb-logo span { color: #E2B857; }
-        .sb-sub { font-size: 10px; letter-spacing: 1.2px; opacity: 0.75; text-transform: uppercase; margin-top: 2px; }
-        .sb-menu { display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
-        .sb-btn {
-            background: none; border: none; color: rgba(255,255,255,0.8);
-            text-align: left; padding: 11px 14px; border-radius: var(--radius-btn);
-            font-family: var(--font-sans); font-size: 13px; font-weight: 500; cursor: pointer;
-        }
-        .sb-btn:hover, .sb-btn.active { background-color: rgba(255,255,255,0.14); color: var(--text-light); font-weight: 600; }
-        .sb-footer { padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); }
-        .btn-logout {
-            width: 100%; padding: 9px; border-radius: var(--radius-btn);
-            border: 1px solid rgba(255,255,255,0.25); background: transparent;
-            color: var(--text-light); font-size: 12px; cursor: pointer;
-        }
-        .btn-logout:hover { background-color: var(--danger-text); border-color: var(--danger-text); }
-
-        .main-content { margin-left: 240px; flex-grow: 1; padding: 28px 36px; width: 100%; }
-        .top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; }
-        .menu-toggle { display: none; background: var(--primary-color); color: #FFF; border: none; padding: 8px 12px; border-radius: 8px; font-size: 18px; cursor: pointer; }
-        .eyebrow-top { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; }
-        .page-title { font-family: var(--font-serif); font-size: 28px; color: var(--primary-color); }
-        .user-pill { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
-        .user-avatar {
-            width: 32px; height: 32px; border-radius: 50%; background-color: #F3D999;
-            color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-weight: 700;
-        }
-
-        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-        .kpi-card { background: var(--bg-main); border-radius: var(--radius-card); padding: 20px; box-shadow: var(--shadow-card); }
-        .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
-        .kpi-value { font-size: 26px; font-weight: 700; color: var(--primary-color); }
-
-        .panel-card { background: var(--bg-main); border-radius: var(--radius-card); padding: 22px; box-shadow: var(--shadow-card); margin-bottom: 20px; }
-        .panel-card-title { font-family: var(--font-serif); font-size: 18px; color: var(--primary-color); margin-bottom: 16px; }
-
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; align-items: end; }
-        .form-group { display: flex; flex-direction: column; gap: 6px; }
-        .form-group label { font-size: 12px; font-weight: 600; }
-        .form-control { padding: 10px 12px; border: 1px solid #E0DCEB; border-radius: var(--radius-btn); font-size: 13px; }
-        .btn-primary-sm { background: var(--secondary-color); color: #FFF; border: none; padding: 10px 18px; border-radius: var(--radius-btn); font-size: 13px; font-weight: 600; cursor: pointer; }
-
-        .table-responsive { width: 100%; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 580px; }
-        th { text-align: left; padding: 10px 12px; background: var(--bg-banner-soft); color: var(--primary-color); font-weight: 600; }
-        td { padding: 12px; border-bottom: 1px solid #F0ECF8; }
-
-        .tab-view { display: none; }
-        .tab-view.active { display: block; }
-
-        @media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 768px) {
-            .sidebar { transform: translateX(-100%); }
-            .sidebar.open { transform: translateX(0); }
-            .main-content { margin-left: 0; padding: 18px; }
-            .menu-toggle { display: inline-block; }
-            .kpi-grid { grid-template-columns: 1fr; }
-            .page-title { font-size: 22px; }
-        }
-    </style>
+    <title>Panel Administrador | CBTis 103 · DUALHub</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
 </head>
-<body>
-    <div class="app-shell">
-        <aside class="sidebar" id="sidebar">
-            <div>
-                <div class="sb-brand">
-                    <div class="sb-logo">DUAL<span>Hub</span></div>
-                    <div class="sb-sub">Administración</div>
-                </div>
-                <nav class="sb-menu">
-                    <button type="button" class="sb-btn active" data-target="view-usuarios">Usuarios y roles</button>
-                    <button type="button" class="sb-btn" data-target="view-submodulos">Submódulos DUAL</button>
-                    <button type="button" class="sb-btn" data-target="view-inscripciones">Inscripciones</button>
-                </nav>
-            </div>
-            <div class="sb-footer">
-                <button type="button" id="btn-logout" class="btn-logout">Cerrar sesión</button>
-            </div>
-        </aside>
+<body class="dashboard-layout" data-rol="admin">
 
-        <main class="main-content">
-            <header class="top-header">
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <button type="button" class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776;</button>
-                    <div>
-                        <div class="eyebrow-top">Control Escolar CBTis 103</div>
-                        <h1 class="page-title" id="header-page-title">Usuarios y roles</h1>
+    <header class="topbar">
+        <div class="topbar-brand">
+            <button type="button" class="topbar-avatar-btn" id="topbar-avatar-btn" title="Cambiar foto de perfil">
+                <span id="admin-initial">A</span>
+            </button>
+            <div class="topbar-title-group">
+                <span class="topbar-title">CBTis 103 · DUALHub</span>
+                <span class="topbar-subtitle">Coordinación Institucional · Educación Dual</span>
+            </div>
+        </div>
+        <div class="topbar-user">
+            <span id="admin-name" class="user-badge">Administrador</span>
+            <button type="button" id="btnAbrirAyuda" class="btn-ayuda-topbar">Ayuda (F1)</button>
+            <button type="button" id="btnLogout" class="btn-logout">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="credential-grid-hero">
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-kicker">Coordinación General · Control Institucional</span>
+                    <h1 id="saludoUsuario">Administración Institucional</h1>
+                    <p>Gestiona empresas receptoras, vinculación de alumnos e instructores, submódulos profesionales, inscripciones y roles.</p>
+                </div>
+                <div class="dash-tabs">
+                    <button type="button" class="dash-tab-btn active" onclick="scrollSeccion('sec-empresas', this)">Empresas</button>
+                    <button type="button" class="dash-tab-btn" onclick="scrollSeccion('sec-academico', this)">Submódulos e Inscripciones</button>
+                    <button type="button" class="dash-tab-btn" onclick="scrollSeccion('sec-usuarios', this)">Directorio y Vinculación</button>
+                </div>
+            </div>
+
+            <aside class="credential-card" aria-label="Credencial del Administrador">
+                <div class="credential-header">
+                    <span class="credential-org">CBTis No. 103 · Coordinación Dual</span>
+                    <span class="credential-chip">Administrador</span>
+                </div>
+                <div class="credential-body">
+                    <div class="credential-identity">
+                        <div class="credential-photo-wrapper">
+                            <div class="credential-photo" id="cred-photo-container">
+                                <span id="cred-photo-initial">A</span>
+                            </div>
+                            <button type="button" class="btn-upload-photo" id="btn-cambiar-foto" title="Subir o cambiar foto de perfil">+</button>
+                            <input type="file" id="input-foto-perfil" accept="image/jpeg,image/png,image/webp" style="display: none;">
+                        </div>
+                        <div class="credential-name-block">
+                            <div class="credential-name" id="cred-nombre">Cargando...</div>
+                            <div class="credential-role-text" id="cred-especialidad">Coordinación Académica Dual</div>
+                        </div>
+                    </div>
+
+                    <div class="credential-details-grid">
+                        <div class="cred-field">
+                            <span class="cred-label">Clave Coordinación</span>
+                            <span class="cred-value" id="cred-matricula">---</span>
+                        </div>
+                        <div class="cred-field">
+                            <span class="cred-label">Fecha de Registro</span>
+                            <span class="cred-value" id="cred-registro">---</span>
+                        </div>
+                        <div class="cred-field cred-field-full">
+                            <span class="cred-label">Correo Institucional</span>
+                            <span class="cred-value" id="cred-correo">---</span>
+                        </div>
+                        <div class="cred-field">
+                            <span class="cred-label">Plantel</span>
+                            <span class="cred-value">CBTis No. 103</span>
+                        </div>
+                        <div class="cred-field">
+                            <span class="cred-label">Nivel de Acceso</span>
+                            <span class="cred-value">Control Total</span>
+                        </div>
+                    </div>
+
+                    <div class="credential-footer-strip">
+                        <span class="status-dot-active">Sesión Verificada</span>
+                        <span>Clic en <strong>+</strong> para actualizar foto</span>
                     </div>
                 </div>
-                <div class="user-pill">
-                    <span id="admin-name">Administrador</span>
-                    <div class="user-avatar" id="admin-initial">A</div>
-                </div>
-            </header>
+            </aside>
+        </section>
 
-            <div class="kpi-grid">
-                <div class="kpi-card"><div class="kpi-label">Total usuarios</div><div class="kpi-value" id="kpi-usuarios">0</div></div>
-                <div class="kpi-card"><div class="kpi-label">Alumnos DUAL</div><div class="kpi-value" id="kpi-alumnos">0</div></div>
-                <div class="kpi-card"><div class="kpi-label">Docentes</div><div class="kpi-value" id="kpi-docentes">0</div></div>
-                <div class="kpi-card"><div class="kpi-label">Submódulos activos</div><div class="kpi-value" id="kpi-submodulos">0</div></div>
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Usuarios</div>
+                <div class="stat-value" id="kpi-usuarios">0</div>
             </div>
+            <div class="stat-card">
+                <div class="stat-label">Alumnos DUAL</div>
+                <div class="stat-value" id="kpi-alumnos">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Empresas Receptoras</div>
+                <div class="stat-value" id="kpi-empresas">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Submódulos Activos</div>
+                <div class="stat-value" id="kpi-submodulos">0</div>
+            </div>
+        </section>
 
-            <!-- VISTA 1: USUARIOS -->
-            <section id="view-usuarios" class="tab-view active">
-                <div class="panel-card">
-                    <h2 class="panel-card-title">Gestión de cuentas registradas</h2>
-                    <div class="table-responsive">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Nombre</th>
-                                    <th>Correo</th>
-                                    <th>Rol actual</th>
-                                    <th>Cambiar rol</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tabla-usuarios-admin"></tbody>
-                        </table>
+        <section id="sec-empresas" class="section-card">
+            <div class="section-header">
+                <h2>Empresas Receptoras en Convenio</h2>
+            </div>
+            <form id="form-crear-empresa" class="form-grid-inline" style="margin-bottom: 22px;">
+                <div class="form-group-dash">
+                    <label for="emp-nombre-nueva">Registrar Nueva Empresa</label>
+                    <input type="text" id="emp-nombre-nueva" class="input-dash" placeholder="Nombre de la empresa receptora" required>
+                </div>
+                <button type="submit" id="btn-crear-empresa" class="btn-action">Agregar Empresa</button>
+            </form>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Empresa Receptora</th>
+                            <th>Alumnos Asignados</th>
+                            <th>Instructores Vinculados</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-empresas-admin">
+                        <tr>
+                            <td colspan="4" style="text-align: center;">Cargando empresas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div id="sec-academico" class="grid-two-cols">
+            <section class="section-card">
+                <div class="section-header">
+                    <h2>Crear Submódulo y Asignar Docente</h2>
+                </div>
+                <form id="form-crear-submodulo" class="form-grid-inline">
+                    <div class="form-group-dash">
+                        <label for="sub-clave">Clave de Materia</label>
+                        <input type="text" id="sub-clave" class="input-dash" placeholder="Ej. M3S1" required>
                     </div>
+                    <div class="form-group-dash">
+                        <label for="sub-nombre">Nombre del Submódulo</label>
+                        <input type="text" id="sub-nombre" class="input-dash" placeholder="Ej. Desarrolla Software Web" required>
+                    </div>
+                    <div class="form-group-dash">
+                        <label for="sub-semestre">Semestre</label>
+                        <input type="number" id="sub-semestre" class="input-dash" min="1" max="6" value="5" required>
+                    </div>
+                    <div class="form-group-dash">
+                        <label for="sub-docente">Docente Tutor</label>
+                        <select id="sub-docente" class="input-dash" required></select>
+                    </div>
+                    <button type="submit" class="btn-action">Crear Submódulo</button>
+                </form>
+            </section>
+
+            <section class="section-card">
+                <div class="section-header">
+                    <h2>Inscribir Alumno a Submódulo</h2>
+                </div>
+                <form id="form-inscribir-alumno" class="form-grid-inline">
+                    <div class="form-group-dash">
+                        <label for="ins-alumno">Alumno DUAL</label>
+                        <select id="ins-alumno" class="input-dash" required></select>
+                    </div>
+                    <div class="form-group-dash">
+                        <label for="ins-submodulo">Submódulo</label>
+                        <select id="ins-submodulo" class="input-dash" required></select>
+                    </div>
+                    <button type="submit" class="btn-action btn-action-verde">Inscribir Alumno</button>
+                </form>
+            </section>
+        </div>
+
+        <div class="grid-two-cols">
+            <section class="section-card">
+                <div class="section-header">
+                    <h2>Submódulos Registrados</h2>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Clave</th>
+                                <th>Submódulo</th>
+                                <th>Semestre</th>
+                                <th>Docente</th>
+                                <th>Inscritos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-submodulos-admin">
+                            <tr>
+                                <td colspan="5" style="text-align: center;">Cargando submódulos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </section>
 
-            <!-- VISTA 2: SUBMÓDULOS -->
-            <section id="view-submodulos" class="tab-view">
-                <div class="panel-card">
-                    <h2 class="panel-card-title">Registrar nuevo submódulo</h2>
-                    <form id="form-crear-submodulo" class="form-grid">
-                        <div class="form-group">
-                            <label>Clave materia</label>
-                            <input type="text" id="sub-clave" class="form-control" placeholder="Ej. M3S2-26" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Nombre del submódulo</label>
-                            <input type="text" id="sub-nombre" class="form-control" placeholder="Ej. Implementa Base de Datos" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Semestre</label>
-                            <input type="number" id="sub-semestre" class="form-control" min="1" max="6" value="5" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Docente titular</label>
-                            <select id="sub-docente" class="form-control" required></select>
-                        </div>
-                        <button type="submit" class="btn-primary-sm">Guardar submódulo</button>
-                    </form>
+            <section class="section-card">
+                <div class="section-header">
+                    <h2>Inscripciones Activas</h2>
                 </div>
-
-                <div class="panel-card">
-                    <h2 class="panel-card-title">Catálogo de submódulos</h2>
-                    <div class="table-responsive">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Clave</th>
-                                    <th>Submódulo</th>
-                                    <th>Semestre</th>
-                                    <th>Docente</th>
-                                    <th>Alumnos</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tabla-submodulos-admin"></tbody>
-                        </table>
-                    </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Alumno</th>
+                                <th>Clave</th>
+                                <th>Submódulo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-inscripciones-admin">
+                            <tr>
+                                <td colspan="3" style="text-align: center;">Cargando inscripciones...</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </section>
+        </div>
 
-            <!-- VISTA 3: INSCRIPCIONES -->
-            <section id="view-inscripciones" class="tab-view">
-                <div class="panel-card">
-                    <h2 class="panel-card-title">Inscribir alumno a submódulo</h2>
-                    <form id="form-inscribir-alumno" class="form-grid">
-                        <div class="form-group">
-                            <label>Alumno</label>
-                            <select id="ins-alumno" class="form-control" required></select>
-                        </div>
-                        <div class="form-group">
-                            <label>Submódulo</label>
-                            <select id="ins-submodulo" class="form-control" required></select>
-                        </div>
-                        <button type="submit" class="btn-primary-sm">Inscribir alumno</button>
-                    </form>
-                </div>
+        <section id="sec-usuarios" class="section-card">
+            <div class="section-header">
+                <h2>Directorio de Usuarios, Roles y Vinculación Empresarial</h2>
+                <input type="text" id="search-usuario-admin" class="input-dash" placeholder="Buscar usuario o correo..." style="max-width: 280px;">
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Usuario y Matrícula</th>
+                            <th>Correo Institucional</th>
+                            <th>Rol</th>
+                            <th>Empresa Vinculada (Alumno / Instructor)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-usuarios-admin">
+                        <tr>
+                            <td colspan="4" style="text-align: center;">Cargando usuarios...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 
-                <div class="panel-card">
-                    <h2 class="panel-card-title">Inscripciones activas</h2>
-                    <div class="table-responsive">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Alumno</th>
-                                    <th>Clave</th>
-                                    <th>Submódulo</th>
-                                    <th>Fecha</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tabla-inscripciones-admin"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+    <aside id="drawerAyuda" class="drawer-ayuda" aria-label="Panel de ayuda rápida">
+        <div class="drawer-header">
+            <h3>Guía · Administración</h3>
+            <button type="button" id="btnCerrarAyuda" class="btn-cerrar-drawer" aria-label="Cerrar panel">✕</button>
+        </div>
+        <div class="drawer-body">
+            <div class="drawer-item">
+                <h4>Vinculación con Empresas</h4>
+                <p>En el <strong>Directorio de Usuarios</strong> asigna a cada Alumno e Instructor su empresa correspondiente para activar el aislamiento de datos.</p>
+            </div>
+            <div class="drawer-item">
+                <h4>Gestión Académica</h4>
+                <p>Crea submódulos asignándolos a un Docente Tutor e inscribe a los alumnos correspondientes.</p>
+            </div>
+            <div class="drawer-item">
+                <h4>Atajos de Teclado</h4>
+                <p>Presiona <span class="kbd-badge">F1</span> para abrir o cerrar esta guía, o <span class="kbd-badge">Esc</span> para salir.</p>
+            </div>
+        </div>
+    </aside>
 
-    <script>
-        document.querySelectorAll('.sb-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
-                document.querySelectorAll('.sb-btn').forEach(b => b.classList.remove('active'));
-                document.getElementById(btn.dataset.target).classList.add('active');
-                btn.classList.add('active');
-                document.getElementById('header-page-title').textContent = btn.textContent.trim();
-                document.getElementById('sidebar').classList.remove('open');
-            });
-        });
-    </script>
     <script src="../assets/js/api.js"></script>
-    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/ayuda.js"></script>
     <script src="../assets/js/admin.js"></script>
 </body>
 </html>

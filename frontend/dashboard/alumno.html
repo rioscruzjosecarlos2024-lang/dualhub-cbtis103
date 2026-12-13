@@ -3,294 +3,221 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Inicio | DUALHub</title>
-    <link rel="stylesheet" href="../assets/css/variables.css">
-    <style>
-        .app-shell { display: flex; min-height: 100vh; }
-
-        /* Sidebar */
-        .sidebar {
-            width: 240px;
-            background-color: var(--primary-color);
-            color: var(--text-light);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 24px 16px;
-            position: fixed;
-            top: 0; bottom: 0; left: 0;
-            z-index: 100;
-            transition: transform 0.25s ease;
-        }
-        .sb-brand { padding: 0 8px 24px; }
-        .sb-logo { font-size: 20px; font-weight: 700; }
-        .sb-logo span { color: #E2B857; }
-        .sb-sub { font-size: 10px; letter-spacing: 1.2px; opacity: 0.75; text-transform: uppercase; margin-top: 2px; }
-        .sb-menu { display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
-        .sb-btn {
-            background: none; border: none; color: rgba(255,255,255,0.8);
-            text-align: left; padding: 11px 14px; border-radius: var(--radius-btn);
-            font-family: var(--font-sans); font-size: 13px; font-weight: 500; cursor: pointer;
-            transition: background 0.2s;
-        }
-        .sb-btn:hover, .sb-btn.active {
-            background-color: rgba(255,255,255,0.14);
-            color: var(--text-light);
-            font-weight: 600;
-        }
-        .sb-footer { padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); }
-        .sb-tagline { font-size: 11px; opacity: 0.7; margin-bottom: 12px; padding: 0 8px; }
-        .btn-logout {
-            width: 100%; padding: 9px; border-radius: var(--radius-btn);
-            border: 1px solid rgba(255,255,255,0.25); background: transparent;
-            color: var(--text-light); font-size: 12px; cursor: pointer;
-        }
-        .btn-logout:hover { background-color: var(--danger-text); border-color: var(--danger-text); }
-
-        /* Contenido Principal */
-        .main-content { margin-left: 240px; flex-grow: 1; padding: 28px 36px; width: 100%; }
-        .top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; }
-        .header-left { display: flex; align-items: center; gap: 12px; }
-        .menu-toggle {
-            display: none;
-            background: var(--primary-color);
-            color: #FFF;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 18px;
-            cursor: pointer;
-        }
-        .eyebrow-top { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; }
-        .page-title { font-family: var(--font-serif); font-size: 28px; color: var(--primary-color); }
-        .user-pill { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--text-dark); }
-        .user-avatar {
-            width: 32px; height: 32px; border-radius: 50%;
-            background-color: #F3D999; color: var(--primary-color);
-            display: flex; align-items: center; justify-content: center; font-weight: 700;
-        }
-
-        /* Banner Saludo */
-        .welcome-banner {
-            background-color: var(--bg-banner-soft);
-            border-radius: var(--radius-card);
-            padding: 24px 28px;
-            margin-bottom: 24px;
-        }
-        .welcome-eyebrow { font-size: 11px; font-weight: 700; color: var(--secondary-color); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
-        .welcome-name { font-family: var(--font-serif); font-size: 24px; color: var(--primary-color); margin-bottom: 4px; }
-        .welcome-text { font-size: 13px; color: var(--text-muted); }
-
-        /* KPI Cards */
-        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-        .kpi-card { background: var(--bg-main); border-radius: var(--radius-card); padding: 20px; box-shadow: var(--shadow-card); }
-        .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
-        .kpi-value { font-size: 26px; font-weight: 700; color: var(--primary-color); }
-        .progress-track { width: 100%; height: 6px; background: #EAE6F5; border-radius: 4px; margin-top: 10px; overflow: hidden; }
-        .progress-fill { height: 100%; background-color: var(--secondary-color); width: 0%; transition: width 0.3s; }
-
-        /* Grid 2 Columnas Inicio */
-        .split-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
-        .panel-card { background: var(--bg-main); border-radius: var(--radius-card); padding: 22px; box-shadow: var(--shadow-card); }
-        .panel-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
-        .panel-card-title { font-family: var(--font-serif); font-size: 18px; color: var(--primary-color); }
-        .link-action { font-size: 12px; font-weight: 600; color: var(--secondary-color); text-decoration: none; cursor: pointer; background: none; border: none; }
-
-        /* Buscador y Grid Submódulos */
-        .search-box { background: var(--bg-main); border-radius: var(--radius-card); padding: 18px 22px; box-shadow: var(--shadow-card); margin-bottom: 20px; }
-        .search-input { width: 100%; padding: 11px 14px; border: 1px solid #E0DCEB; border-radius: var(--radius-btn); font-size: 14px; margin-top: 8px; outline: none; }
-        .submodules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-
-        /* Vistas */
-        .tab-view { display: none; }
-        .tab-view.active { display: block; }
-
-        /* Modal Entrega */
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(30, 27, 46, 0.55); align-items: center; justify-content: center; z-index: 300; padding: 16px; }
-        .modal-overlay.open { display: flex; }
-        .modal-content { background: var(--bg-main); border-radius: var(--radius-card); padding: 28px; width: 100%; max-width: 440px; }
-        .btn-primary-sm { background: var(--secondary-color); color: #FFF; border: none; padding: 9px 16px; border-radius: var(--radius-btn); font-size: 13px; font-weight: 600; cursor: pointer; }
-
-        /* Responsividad Tablet y Celular */
-        @media (max-width: 1024px) {
-            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-            .split-grid { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 768px) {
-            .sidebar { transform: translateX(-100%); }
-            .sidebar.open { transform: translateX(0); }
-            .main-content { margin-left: 0; padding: 18px; }
-            .menu-toggle { display: inline-block; }
-            .kpi-grid { grid-template-columns: 1fr; }
-            .page-title { font-size: 22px; }
-            .welcome-banner { padding: 18px 20px; }
-        }
-    </style>
+    <title>Panel Alumno DUAL | CBTis 103 · DUALHub</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
 </head>
-<body>
+<body class="dashboard-layout" data-rol="alumno">
 
-    <div class="app-shell">
-        <!-- Sidebar Fija -->
-        <aside class="sidebar" id="sidebar">
-            <div>
-                <div class="sb-brand">
-                    <div class="sb-logo">DUAL<span>Hub</span></div>
-                    <div class="sb-sub">Aprendizaje DUAL</div>
-                </div>
-                <nav class="sb-menu">
-                    <button type="button" class="sb-btn active" data-target="view-inicio">Panel de inicio</button>
-                    <button type="button" class="sb-btn" data-target="view-submodulos">Módulo de submódulos</button>
-                    <button type="button" class="sb-btn" data-target="view-avance">Panel de avance</button>
-                </nav>
+    <header class="topbar">
+        <div class="topbar-brand">
+            <button type="button" class="topbar-avatar-btn" id="topbar-avatar-btn" title="Cambiar foto de perfil">
+                <span id="user-initial">A</span>
+            </button>
+            <div class="topbar-title-group">
+                <span class="topbar-title">CBTis 103 · DUALHub</span>
+                <span class="topbar-subtitle">Sistema Institucional de Educación Dual</span>
             </div>
-            <div class="sb-footer">
-                <div class="sb-tagline">Tu aprendizaje, en un solo lugar.</div>
-                <button type="button" id="btn-logout" class="btn-logout">Cerrar sesión</button>
+        </div>
+        <div class="topbar-user">
+            <span id="user-role-label" class="user-badge">Alumno DUAL</span>
+            <button type="button" id="btnAbrirAyuda" class="btn-ayuda-topbar">Ayuda (F1)</button>
+            <button type="button" id="btnLogout" class="btn-logout">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="credential-grid-hero">
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-kicker">Portal Estudiantil · Formación Dual</span>
+                    <h1 id="welcome-user-name">Hola, Alumno</h1>
+                    <p id="view-subtitle-label">Consulta tu avance académico, entrega evidencias en la nube y revisa tus evaluaciones empresariales.</p>
+                </div>
+                <div class="dash-tabs">
+                    <button type="button" class="dash-tab-btn active" data-view="view-inicio" onclick="switchView('view-inicio', this, 'Consulta tu avance académico, entrega evidencias en la nube y revisa tus evaluaciones empresariales.')">Resumen</button>
+                    <button type="button" class="dash-tab-btn" data-view="view-submodulos" onclick="switchView('view-submodulos', this, 'Submódulos inscritos y entrega directa de evidencias.')">Mis Submódulos</button>
+                    <button type="button" class="dash-tab-btn" data-view="view-avance" onclick="switchView('view-avance', this, 'Historial académico y evaluaciones de tu empresa receptora.')">Mi Avance y Empresa</button>
+                </div>
             </div>
-        </aside>
 
-        <!-- Área Principal -->
-        <main class="main-content">
-            <header class="top-header">
-                <div class="header-left">
-                    <button type="button" class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776;</button>
-                    <div>
-                        <div class="eyebrow-top">Plataforma Didáctica Centralizada</div>
-                        <h1 class="page-title" id="header-page-title">Panel de inicio</h1>
-                    </div>
+            <aside class="credential-card" aria-label="Credencial del Alumno">
+                <div class="credential-header">
+                    <span class="credential-org">CBTis No. 103 · Credencial Dual</span>
+                    <span class="credential-chip" id="cred-chip-rol">Alumno DUAL</span>
                 </div>
-                <div class="user-pill">
-                    <span id="user-role-label"></span>
-                    <div class="user-avatar" id="user-initial"></div>
-                </div>
-            </header>
-
-            <!-- VISTA 1: PANEL DE INICIO -->
-            <section id="view-inicio" class="tab-view active">
-                <div class="welcome-banner">
-                    <div class="welcome-eyebrow">Tu espacio de aprendizaje</div>
-                    <h2 class="welcome-name" id="welcome-user-name">Hola</h2>
-                    <p class="welcome-text">Cada actividad te acerca a tu siguiente logro. Esto es lo más importante para hoy.</p>
-                </div>
-
-                <div class="kpi-grid">
-                    <div class="kpi-card">
-                        <div class="kpi-label">Asignaturas activas</div>
-                        <div class="kpi-value" id="kpi-asignaturas">-</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-label">Actividades pendientes</div>
-                        <div class="kpi-value" id="kpi-pendientes">-</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-label">Promedio general</div>
-                        <div class="kpi-value" id="kpi-promedio">-</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-label">Acreditación</div>
-                        <div class="kpi-value" id="kpi-acreditacion">-</div>
-                        <div class="progress-track"><div class="progress-fill" id="kpi-acreditacion-bar"></div></div>
-                    </div>
-                </div>
-
-                <div class="split-grid">
-                    <div class="panel-card">
-                        <div class="panel-card-header">
-                            <h3 class="panel-card-title">Mis asignaturas</h3>
-                            <button type="button" class="link-action" onclick="switchView('view-submodulos', 'Módulo de submódulos')">Ver submódulos &rarr;</button>
+                <div class="credential-body">
+                    <div class="credential-identity">
+                        <div class="credential-photo-wrapper">
+                            <div class="credential-photo" id="cred-photo-container">
+                                <span id="cred-photo-initial">A</span>
+                            </div>
+                            <button type="button" class="btn-upload-photo" id="btn-cambiar-foto" title="Subir o cambiar foto de perfil">+</button>
+                            <input type="file" id="input-foto-perfil" accept="image/jpeg,image/png,image/webp" style="display: none;">
                         </div>
-                        <div id="list-asignaturas-resumen"></div>
+                        <div class="credential-name-block">
+                            <div class="credential-name" id="cred-nombre">Cargando...</div>
+                            <div class="credential-role-text" id="cred-especialidad">Alumno en Formación Dual</div>
+                        </div>
                     </div>
 
-                    <div class="panel-card">
-                        <div class="panel-card-header">
-                            <h3 class="panel-card-title">Próximas actividades</h3>
+                    <div class="credential-details-grid">
+                        <div class="cred-field">
+                            <span class="cred-label">Matrícula</span>
+                            <span class="cred-value" id="cred-matricula">---</span>
                         </div>
-                        <div id="list-proximas-actividades"></div>
+                        <div class="cred-field">
+                            <span class="cred-label">Fecha de Registro</span>
+                            <span class="cred-value" id="cred-registro">---</span>
+                        </div>
+                        <div class="cred-field cred-field-full">
+                            <span class="cred-label">Correo Institucional</span>
+                            <span class="cred-value" id="cred-correo">---</span>
+                        </div>
+                        <div class="cred-field">
+                            <span class="cred-label">Empresa Receptora</span>
+                            <span class="cred-value" id="cred-empresa">Sin asignar</span>
+                        </div>
+                        <div class="cred-field">
+                            <span class="cred-label">Instructor Empresa</span>
+                            <span class="cred-value" id="cred-instructor">Por asignar</span>
+                        </div>
                     </div>
+
+                    <div class="credential-footer-strip">
+                        <span class="status-dot-active">Cuenta Activa</span>
+                        <span>Clic en <strong>+</strong> para actualizar foto</span>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Asignaturas Activas</div>
+                <div class="stat-value" id="kpi-asignaturas">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Actividades Pendientes</div>
+                <div class="stat-value" id="kpi-pendientes">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Promedio General</div>
+                <div class="stat-value" id="kpi-promedio">S/C</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Acreditación</div>
+                <div class="stat-value" id="kpi-acreditacion">0%</div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="kpi-acreditacion-bar" style="width: 0%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <div id="view-inicio" class="dashboard-view">
+            <div class="grid-two-cols">
+                <section class="section-card">
+                    <div class="section-header">
+                        <h2>Avance por Submódulo</h2>
+                    </div>
+                    <div id="list-asignaturas-resumen">
+                        <p style="font-size: 13px; color: var(--text-muted);">Cargando asignaturas...</p>
+                    </div>
+                </section>
+
+                <section class="section-card">
+                    <div class="section-header">
+                        <h2>Próximas Actividades</h2>
+                    </div>
+                    <div id="list-proximas-actividades">
+                        <p style="font-size: 13px; color: var(--text-muted);">Cargando actividades...</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="view-submodulos" class="dashboard-view" style="display: none;">
+            <section class="section-card">
+                <div class="section-header">
+                    <h2>Submódulos Inscritos</h2>
+                    <input type="text" id="search-submodulo" class="input-dash" placeholder="Buscar por nombre o clave..." style="max-width: 280px;">
+                </div>
+                <div id="grid-submodulos" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px;">
+                    <p style="font-size: 14px; color: var(--text-muted);">Cargando submódulos...</p>
                 </div>
             </section>
+        </div>
 
-            <!-- VISTA 2: MÓDULO DE SUBMÓDULOS -->
-            <section id="view-submodulos" class="tab-view">
-                <div class="search-box">
-                    <label for="search-submodulo" style="font-size: 13px; font-weight: 600;">Buscar asignatura o submódulo</label>
-                    <input type="text" id="search-submodulo" class="search-input" placeholder="Escribe el nombre de la asignatura...">
+        <div id="view-avance" class="dashboard-view" style="display: none;">
+            <div class="grid-two-cols">
+                <section class="section-card">
+                    <div class="section-header">
+                        <h2>Calificaciones por Asignatura</h2>
+                    </div>
+                    <div id="list-calificaciones-asignatura"></div>
+                </section>
+
+                <section class="section-card">
+                    <div class="section-header">
+                        <h2>Evaluaciones de Empresa</h2>
+                    </div>
+                    <div id="list-evaluaciones-empresa"></div>
+                </section>
+            </div>
+
+            <section class="section-card">
+                <div class="section-header">
+                    <h2>Historial y Estado de Actividades</h2>
                 </div>
-
-                <div class="submodules-grid" id="grid-submodulos"></div>
+                <div id="list-estados-actividades"></div>
             </section>
+        </div>
+    </main>
 
-            <!-- VISTA 3: PANEL DE AVANCE -->
-            <section id="view-avance" class="tab-view">
-                <div class="split-grid">
-                    <div class="panel-card">
-                        <div class="panel-card-header">
-                            <h3 class="panel-card-title">Calificaciones por asignatura</h3>
-                        </div>
-                        <div id="list-calificaciones-asignatura"></div>
-                    </div>
-
-                    <div class="panel-card">
-                        <div class="panel-card-header">
-                            <h3 class="panel-card-title">Avance de acreditación</h3>
-                        </div>
-                        <div id="box-avance-acreditacion"></div>
-                    </div>
-                </div>
-
-                <div class="panel-card" style="margin-top: 20px;">
-                    <div class="panel-card-header">
-                        <h3 class="panel-card-title">Estados de actividades y submódulos</h3>
-                    </div>
-                    <div id="list-estados-actividades"></div>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <!-- Modal para Subir Evidencia -->
-    <div id="modal-entrega" class="modal-overlay">
-        <div class="modal-content">
-            <h3 class="panel-card-title" id="modal-actividad-titulo" style="margin-bottom: 8px;">Entregar actividad</h3>
+    <div id="modal-entrega" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-actividad-titulo">Entregar Actividad</h3>
+                <button type="button" class="modal-close-btn" onclick="cerrarModalEntrega()">✕</button>
+            </div>
             <p id="modal-actividad-instrucciones" style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;"></p>
-
             <form id="form-subir-evidencia">
                 <input type="hidden" id="entrega-id-actividad">
-                <div style="margin-bottom: 16px;">
-                    <label for="archivo-evidencia" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Seleccionar archivo (PDF, JPG, PNG)</label>
-                    <input type="file" id="archivo-evidencia" accept=".pdf,.jpg,.jpeg,.png" required>
+                <div class="form-group-dash">
+                    <label for="archivo-evidencia">Seleccionar archivo de evidencia (PDF, DOCX, ZIP, JPG, PNG)</label>
+                    <input type="file" id="archivo-evidencia" class="input-dash" required>
                 </div>
-                <div style="display: flex; justify-content: flex-end; gap: 10px;">
-                    <button type="button" onclick="cerrarModalEntrega()" style="padding: 9px 14px; border: 1px solid #DDD; background: #FFF; border-radius: 8px; cursor: pointer;">Cancelar</button>
-                    <button type="submit" class="btn-primary-sm">Enviar evidencia</button>
+                <div class="modal-actions">
+                    <button type="button" onclick="cerrarModalEntrega()" class="btn-action btn-action-outline">Cancelar</button>
+                    <button type="submit" id="btn-submit-evidencia" class="btn-action">Subir Evidencia</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <script>
-        function switchView(targetId, titleText) {
-            document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
-            document.querySelectorAll('.sb-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(targetId).classList.add('active');
-            document.querySelector(`.sb-btn[data-target="${targetId}"]`).classList.add('active');
-            document.getElementById('header-page-title').textContent = titleText;
-            document.getElementById('sidebar').classList.remove('open');
-        }
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+    <aside id="drawerAyuda" class="drawer-ayuda" aria-label="Panel de ayuda rápida">
+        <div class="drawer-header">
+            <h3>Guía · Alumno DUAL</h3>
+            <button type="button" id="btnCerrarAyuda" class="btn-cerrar-drawer" aria-label="Cerrar panel">✕</button>
+        </div>
+        <div class="drawer-body">
+            <div class="drawer-item">
+                <h4>Tu Credencial Dual</h4>
+                <p>Haz clic en el botón <strong>+</strong> de tu foto de perfil para subir tu fotografía oficial desde tu dispositivo.</p>
+            </div>
+            <div class="drawer-item">
+                <h4>Entrega de Evidencias</h4>
+                <p>Entra a <strong>Mis Submódulos</strong> y selecciona <strong>Entregar actividad</strong>. Tus archivos se respaldan automáticamente en la nube.</p>
+            </div>
+            <div class="drawer-item">
+                <h4>Atajos de Teclado</h4>
+                <p>Presiona <span class="kbd-badge">F1</span> para abrir esta guía o <span class="kbd-badge">Esc</span> para cerrar ventanas.</p>
+            </div>
+        </div>
+    </aside>
 
-        document.querySelectorAll('.sb-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                switchView(btn.dataset.target, btn.textContent.trim());
-            });
-        });
-
-        function cerrarModalEntrega() {
-            document.getElementById('modal-entrega').classList.remove('open');
-        }
-    </script>
     <script src="../assets/js/api.js"></script>
-    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/ayuda.js"></script>
     <script src="../assets/js/alumno.js"></script>
 </body>
 </html>

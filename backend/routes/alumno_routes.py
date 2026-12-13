@@ -4,6 +4,7 @@ from middlewares.auth_middleware import token_required, role_required
 
 alumno_bp = Blueprint('alumno', __name__)
 
+
 @alumno_bp.route('/alumno/dashboard', methods=['GET'])
 @token_required
 @role_required([1])
@@ -15,6 +16,24 @@ def obtener_dashboard_alumno(current_user):
 
     try:
         cursor = conn.cursor(dictionary=True)
+
+        # Datos de credencial del alumno + empresa receptora + instructor asignado
+        sql_perfil = """
+            SELECT u.id_usuario, u.nombre_completo, u.matricula_clave, u.correo,
+                   u.fecha_registro, u.foto_perfil, u.especialidad_puesto,
+                   u.id_empresa, e.nombre_empresa,
+                   (SELECT emp_u.nombre_completo
+                    FROM usuarios emp_u
+                    WHERE emp_u.id_rol = 3 AND emp_u.id_empresa = u.id_empresa AND emp_u.activo = 1
+                    LIMIT 1) AS instructor_empresa
+            FROM usuarios u
+            LEFT JOIN empresas e ON u.id_empresa = e.id_empresa
+            WHERE u.id_usuario = %s
+        """
+        cursor.execute(sql_perfil, (id_alumno,))
+        perfil = cursor.fetchone()
+        if perfil and perfil.get('fecha_registro'):
+            perfil['fecha_registro'] = perfil['fecha_registro'].isoformat()
 
         sql_submodulos = """
             SELECT s.id_submodulo, s.clave_materia, s.nombre_submodulo, s.semestre,
@@ -49,6 +68,23 @@ def obtener_dashboard_alumno(current_user):
             if act['calificacion'] is not None:
                 act['calificacion'] = float(act['calificacion'])
 
+        # Evaluaciones recibidas por parte de su empresa receptora
+        sql_eval_emp = """
+            SELECT ev.id_evaluacion, ev.semana_periodo, ev.calificacion, ev.observaciones,
+                   ev.fecha_registro, emp.nombre_empresa
+            FROM evaluaciones_empresa ev
+            INNER JOIN empresas emp ON ev.id_empresa = emp.id_empresa
+            WHERE ev.id_alumno = %s
+            ORDER BY ev.fecha_registro DESC, ev.id_evaluacion DESC
+        """
+        cursor.execute(sql_eval_emp, (id_alumno,))
+        evaluaciones_empresa = cursor.fetchall()
+        for ev in evaluaciones_empresa:
+            if ev['fecha_registro']:
+                ev['fecha_registro'] = ev['fecha_registro'].isoformat()
+            if ev['calificacion'] is not None:
+                ev['calificacion'] = float(ev['calificacion'])
+
         total_act = len(actividades)
         entregadas = [a for a in actividades if a['id_entrega'] is not None]
         pendientes = total_act - len(entregadas)
@@ -67,6 +103,7 @@ def obtener_dashboard_alumno(current_user):
             sub['promedio'] = round(sum(cal_sub) / len(cal_sub), 1) if cal_sub else None
 
         return jsonify({
+            'perfil': perfil,
             'kpis': {
                 'asignaturas_activas': len(submodulos),
                 'actividades_pendientes': pendientes,
@@ -74,7 +111,8 @@ def obtener_dashboard_alumno(current_user):
                 'acreditacion': acreditacion
             },
             'submodulos': submodulos,
-            'actividades': actividades
+            'actividades': actividades,
+            'evaluaciones_empresa': evaluaciones_empresa
         }), 200
     except Exception as e:
         return jsonify({'mensaje': f'Error al cargar panel: {str(e)}'}), 500

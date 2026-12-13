@@ -3,357 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acceso | DualHub CBTis 103</title>
-    <link rel="stylesheet" href="assets/css/variables.css">
-    <style>
-        body {
-            background-color: #F4F1FA;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            font-family: var(--font-sans);
-        }
-        .auth-card {
-            background: #FFFFFF;
-            width: 100%;
-            max-width: 420px;
-            border-radius: 18px;
-            padding: 36px 32px;
-            box-shadow: 0 12px 32px rgba(43, 30, 82, 0.08);
-            border: 1px solid #EAE4F7;
-        }
-        .brand-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-        .brand-badge {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: var(--secondary-color);
-            color: #FFFFFF;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 18px;
-        }
-        .brand-name {
-            font-family: var(--font-serif);
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--primary-color);
-        }
-        .auth-title {
-            font-family: var(--font-serif);
-            font-size: 28px;
-            color: var(--primary-color);
-            margin-bottom: 6px;
-        }
-        .auth-subtitle {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 22px;
-        }
-        .alert-box {
-            display: none;
-            padding: 11px 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            margin-bottom: 18px;
-            line-height: 1.4;
-        }
-        .alert-error {
-            background: #FDECEC;
-            color: #B93838;
-            border: 1px solid #F7CACA;
-        }
-        .alert-success {
-            background: #EAF8F0;
-            color: #1F7A4C;
-            border: 1px solid #BFEAD3;
-        }
-        .form-group {
-            margin-bottom: 16px;
-        }
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 6px;
-        }
-        .form-control {
-            width: 100%;
-            padding: 11px 13px;
-            border: 1px solid #DCD6EC;
-            border-radius: 10px;
-            font-size: 14px;
-            font-family: var(--font-sans);
-            outline: none;
-            transition: border-color 0.2s, background-color 0.2s;
-            box-sizing: border-box;
-        }
-        .form-control:focus {
-            border-color: var(--secondary-color);
-            background-color: #FAF8FF;
-        }
-        .btn-submit {
-            width: 100%;
-            padding: 12px;
-            background-color: var(--secondary-color);
-            color: #FFFFFF;
-            border: none;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 6px;
-            transition: background-color 0.2s;
-        }
-        .btn-submit:hover {
-            background-color: var(--primary-color);
-        }
-        .switch-footer {
-            text-align: center;
-            margin-top: 22px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-        .switch-link {
-            color: var(--secondary-color);
-            font-weight: 700;
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 13px;
-            padding: 0;
-        }
-        .switch-link:hover {
-            text-decoration: underline;
-        }
-        .back-home {
-            display: block;
-            text-align: center;
-            margin-top: 14px;
-            font-size: 12px;
-            color: var(--text-muted);
-            text-decoration: none;
-        }
-        .back-home:hover {
-            color: var(--primary-color);
-        }
-        .hint-text {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-    </style>
+    <title>Acceso al Sistema | CBTis 103 · DUALHub</title>
+    <link rel="stylesheet" href="./assets/css/main.css">
 </head>
-<body>
+<body class="auth-container">
 
-    <div class="auth-card">
-        <div class="brand-row">
-            <div class="brand-badge">&#10022;</div>
-            <div class="brand-name">DualHub</div>
-        </div>
-
-        <div id="alert-box" class="alert-box"></div>
-
-        <!-- FORMULARIO 1: INICIAR SESIÓN -->
-        <div id="box-login">
-            <h1 class="auth-title">Inicia sesión</h1>
-            <p class="auth-subtitle">Qué gusto tenerte de vuelta.</p>
-
-            <form id="form-login">
-                <div class="form-group">
-                    <label for="login-correo">Correo electrónico</label>
-                    <input type="email" id="login-correo" class="form-control" placeholder="usuario@cbtis103.edu.mx" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="login-password">Contraseña</label>
-                    <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
-                </div>
-
-                <button type="submit" class="btn-submit" id="btn-login-submit">Iniciar sesión</button>
-            </form>
-
-            <div class="switch-footer">
-                ¿No tienes una cuenta?
-                <button type="button" class="switch-link" onclick="toggleAuthMode('register')">Crear cuenta</button>
+    <header class="navbar-institucional">
+        <div class="brand-identidad">
+            <div class="brand-emblema-css">103</div>
+            <div class="brand-textos">
+                <span class="brand-titulo">CBTIS 103 · <span>DUALHUB</span></span>
+                <span class="brand-subtitulo">Portal de Acceso Institucional</span>
             </div>
         </div>
 
-        <!-- FORMULARIO 2: CREAR CUENTA -->
-        <div id="box-register" style="display: none;">
-            <h1 class="auth-title">Crear cuenta</h1>
-            <p class="auth-subtitle">Regístrate en la plataforma DUAL CBTis 103.</p>
+        <nav class="nav-acciones">
+            <a href="./index.html" class="nav-link-item">← Volver al Inicio</a>
+            <button type="button" id="btnAbrirAyuda" class="btn-nav-ayuda">Ayuda (F1)</button>
+        </nav>
+    </header>
 
-            <form id="form-register">
+    <main class="auth-main-wrap">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-brand">
+                    <div class="auth-brand-icon">103</div>
+                </div>
+                <h1 id="tituloAuth">Iniciar Sesión</h1>
+                <p id="subtituloAuth">Ingresa tus credenciales del Sistema Dual CBTis 103</p>
+            </div>
+
+            <div id="alertaAuth" class="alert-box" role="alert"></div>
+
+            <form id="formLogin">
                 <div class="form-group">
-                    <label for="reg-nombre">Nombre completo</label>
-                    <input type="text" id="reg-nombre" class="form-control" placeholder="Ej. Ana Sofía Torres López" required>
+                    <label for="loginCorreo">Correo Electrónico</label>
+                    <input type="email" id="loginCorreo" class="form-control" placeholder="ejemplo@cbtis103.edu.mx" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="reg-rol">Tipo de perfil</label>
-                    <select id="reg-rol" class="form-control" onchange="toggleCodigoInstitucional()">
-                        <option value="1" selected>Alumno DUAL</option>
-                        <option value="2">Docente / Tutor Académico</option>
-                        <option value="3">Empresa Formadora</option>
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-primary" id="btnSubmitLogin">Entrar al Sistema</button>
+            </form>
+
+            <form id="formRegistro" style="display: none;">
+                <div class="form-group">
+                    <label for="regNombre">Nombre Completo</label>
+                    <input type="text" id="regNombre" class="form-control" placeholder="Nombre(s) y Apellidos" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regMatricula">Matrícula / Número de Control</label>
+                    <input type="text" id="regMatricula" class="form-control" placeholder="Ej. 23328051030001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regCorreo">Correo Electrónico</label>
+                    <input type="email" id="regCorreo" class="form-control" placeholder="correo@ejemplo.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regRol">Perfil de Participante</label>
+                    <select id="regRol" class="form-control" required>
+                        <option value="alumno">Alumno DUAL</option>
+                        <option value="docente">Docente / Tutor</option>
+                        <option value="empresa">Instructor Empresa</option>
                     </select>
                 </div>
 
-                <div class="form-group" id="grupo-matricula">
-                    <label for="reg-matricula" id="label-matricula">No. de Control / Matrícula</label>
-                    <input type="text" id="reg-matricula" class="form-control" placeholder="Ej. 23328051030199">
-                </div>
-
-                <div class="form-group" id="grupo-codigo-acceso" style="display: none;">
-                    <label for="reg-codigo">Clave de autorización institucional</label>
-                    <input type="password" id="reg-codigo" class="form-control" placeholder="Clave otorgada por vinculación">
-                    <div class="hint-text">Requerida únicamente para cuentas de Docente o Empresa.</div>
+                <div class="form-group" id="grupoClaveInstitucional" style="display: none;">
+                    <label for="regClaveInstitucional">Clave Institucional de Vinculación</label>
+                    <input type="password" id="regClaveInstitucional" class="form-control" placeholder="Clave asignada por CBTis 103">
                 </div>
 
                 <div class="form-group">
-                    <label for="reg-correo">Correo electrónico</label>
-                    <input type="email" id="reg-correo" class="form-control" placeholder="correo@cbtis103.edu.mx" required>
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" class="form-control" placeholder="Mínimo 6 caracteres" minlength="6" required>
                 </div>
 
-                <div class="form-group">
-                    <label for="reg-password">Contraseña (mínimo 6 caracteres)</label>
-                    <input type="password" id="reg-password" class="form-control" placeholder="••••••••" minlength="6" required>
-                </div>
-
-                <button type="submit" class="btn-submit" id="btn-reg-submit">Registrarme</button>
+                <button type="submit" class="btn-primary" id="btnSubmitRegistro">Crear Cuenta</button>
             </form>
 
-            <div class="switch-footer">
-                ¿Ya tienes una cuenta?
-                <button type="button" class="switch-link" onclick="toggleAuthMode('login')">Inicia sesión</button>
+            <div class="auth-switch">
+                <span id="textoSwitch">¿Aún no tienes cuenta? <a id="btnAlternarAuth">Regístrate aquí</a></span>
             </div>
         </div>
+    </main>
 
-        <a href="index.html" class="back-home">&larr; Volver a la página principal</a>
-    </div>
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+    <aside id="drawerAyuda" class="drawer-ayuda" aria-label="Panel de ayuda rápida">
+        <div class="drawer-header">
+            <h3>Guía de Acceso · DUALHub</h3>
+            <button type="button" id="btnCerrarAyuda" class="btn-cerrar-drawer" aria-label="Cerrar panel">✕</button>
+        </div>
+        <div class="drawer-body">
+            <div class="drawer-item">
+                <h4>Atajos de Teclado</h4>
+                <p>Presiona <span class="kbd-badge">F1</span> para abrir o cerrar esta guía, o <span class="kbd-badge">Esc</span> para salir.</p>
+            </div>
+            <div class="drawer-item">
+                <h4>Alumnos DUAL</h4>
+                <p>Elige <strong>Regístrate aquí</strong>, selecciona <em>Alumno DUAL</em> e ingresa tu número de control oficial.</p>
+            </div>
+            <div class="drawer-item">
+                <h4>Docentes e Instructores</h4>
+                <p>Al seleccionar tu perfil se habilitará el campo para capturar tu clave institucional de vinculación.</p>
+            </div>
+            <div class="drawer-item">
+                <h4>Soporte CBTis 103</h4>
+                <p>Teléfono: <strong>833 215 8206</strong> · CCT: <strong>28DCT0347E</strong>.</p>
+            </div>
+        </div>
+    </aside>
 
-    <script src="assets/js/api.js"></script>
-    <script>
-        function showAlert(msg, type = 'error') {
-            const box = document.getElementById('alert-box');
-            box.textContent = msg;
-            box.className = `alert-box ${type === 'success' ? 'alert-success' : 'alert-error'}`;
-            box.style.display = 'block';
-        }
-
-        function hideAlert() {
-            document.getElementById('alert-box').style.display = 'none';
-        }
-
-        function toggleAuthMode(mode) {
-            hideAlert();
-            if (mode === 'register') {
-                document.getElementById('box-login').style.display = 'none';
-                document.getElementById('box-register').style.display = 'block';
-            } else {
-                document.getElementById('box-register').style.display = 'none';
-                document.getElementById('box-login').style.display = 'block';
-            }
-        }
-
-        function toggleCodigoInstitucional() {
-            const rol = document.getElementById('reg-rol').value;
-            const grupoCodigo = document.getElementById('grupo-codigo-acceso');
-            const inputCodigo = document.getElementById('reg-codigo');
-            const labelMat = document.getElementById('label-matricula');
-
-            if (rol === '2' || rol === '3') {
-                grupoCodigo.style.display = 'block';
-                inputCodigo.required = true;
-                labelMat.textContent = rol === '2' ? 'Clave de Docente (opcional)' : 'RFC o Clave de Empresa (opcional)';
-            } else {
-                grupoCodigo.style.display = 'none';
-                inputCodigo.required = false;
-                inputCodigo.value = '';
-                labelMat.textContent = 'No. de Control / Matrícula';
-            }
-        }
-
-        function redirigirPorRol(idRol) {
-            const rutas = {
-                1: 'dashboard/alumno.html',
-                2: 'dashboard/docente.html',
-                3: 'dashboard/empresa.html',
-                4: 'dashboard/admin.html'
-            };
-            window.location.href = rutas[idRol] || 'dashboard/alumno.html';
-        }
-
-        // Manejar Login
-        document.getElementById('form-login').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            hideAlert();
-            const btn = document.getElementById('btn-login-submit');
-            btn.disabled = true;
-            btn.textContent = 'Verificando...';
-
-            try {
-                const res = await apiFetch('/login', {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        correo: document.getElementById('login-correo').value,
-                        password: document.getElementById('login-password').value
-                    })
-                });
-
-                sessionStorage.setItem('dualhub_token', res.token);
-                sessionStorage.setItem('dualhub_user', JSON.stringify(res.usuario));
-                redirigirPorRol(res.usuario.id_rol);
-            } catch (err) {
-                showAlert(err.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Iniciar sesión';
-            }
-        });
-
-        // Manejar Registro
-        document.getElementById('form-register').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            hideAlert();
-            const btn = document.getElementById('btn-reg-submit');
-            btn.disabled = true;
-            btn.textContent = 'Creando cuenta...';
-
-            try {
-                const res = await apiFetch('/register', {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        nombre_completo: document.getElementById('reg-nombre').value,
-                        id_rol: parseInt(document.getElementById('reg-rol').value, 10),
-                        matricula_clave: document.getElementById('reg-matricula').value,
-                        codigo_acceso: document.getElementById('reg-codigo').value,
-                        correo: document.getElementById('reg-correo').value,
-                        password: document.getElementById('reg-password').value
-                    })
-                });
-
-                e.target.reset();
-                toggleCodigoInstitucional();
-                toggleAuthMode('login');
-                showAlert(res.mensaje, 'success');
-            } catch (err) {
-                showAlert(err.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Registrarme';
-            }
-        });
-    </script>
+    <script src="./assets/js/api.js"></script>
+    <script src="./assets/js/ayuda.js"></script>
+    <script src="./assets/js/auth.js"></script>
 </body>
 </html>

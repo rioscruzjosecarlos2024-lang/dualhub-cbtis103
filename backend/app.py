@@ -44,5 +44,5 @@ def static_proxy(path):
     return send_from_directory(FRONTEND_DIR, 'error.html'), 404
 
 if __name__ == '__main__':
-    port = int(os.getenv('PORT', os.getenv('FLASK_PORT', 5000)))
+    port = int(os.getenv('PORT', os.getenv('FLASK_PORT', 3000)))
     app.run(host='0.0.0.0', port=port, debug=True)
